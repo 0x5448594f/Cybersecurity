@@ -1,0 +1,3 @@
+ - PCI: Les PCI (Peripheral Component Interconnect) sont des compostant grefer a la carte mere d'un ordinateur pour communiquer avec le processeur et la ram.
+   Exemple: Le GPU ( carte graphique ), la carte reseau...
+ - Sockets: Une sockets en informatique est un point de communication logiciel sur un reseau ou entre deux processus, soit un connecteur materiel sur une carte mere.

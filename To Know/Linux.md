@@ -1,0 +1,2 @@
+- Inode: Index unique pour un ficher sur linux ( ls -i )
+- Pager: Programme qui permet d'ouvrir le fichier ecran par ecran sans le modifier ( ex: man, git log ) 
