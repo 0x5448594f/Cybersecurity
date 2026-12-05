@@ -83,3 +83,19 @@ chown root:root shell && ls -l shell
 En plus des permission standard des utilisateurs et groupes, Linux permet de configurer des permissions special sur les fichier avec le **Set User ID** ( ```SID``` ) et **Set Group ID** (```SGID```) bit. C'est bits fonctione comme un passe d'acces temporaire, accordant au utilisateurs de lancer certain programme avec des privileges d'un autre utlisateur ou groupe. Par exeple, l'administrateur peut utiliser le **SUID** ou le **SGID** pour donner une elevation de privilege aux utilisateurs pour des applications specifique, permettant de realiser des taches avec les permissions necessaires, meme pour les utilisateurs qui normalement ne les ont pas.
 
 La presence de ces permissions est indiquer par un **s** a la place du **x** habituel dans les permissions du fichier. Quand un programme avec le bit **SUID** ou **SGID**  est executer, il le lance avec les permissions du createur ou du groupe du fichier, plutot que celui de l'utilisateur. Ca peut etre utile pour certaines tache systeme, mais aussi introduire de potentiel risques de securite si c'est pas utiliser prudament.
+
+# Sticky Bit
+
+Un bit static dans Linux est comme un cadenat sur les fichiers dans les espaces partager. Quand il est assiger a un dossier, le bit static ajouter une couche de securite, assurant que seulement certain individus puissent modifier ou supprimer des fichiers, memem si les autres ont acces au dossiers.
+
+Cette fonctionnaliter est speciallement utils dans les environnement partager, comme des dossiers publiques, quand plusieurs utilisateurs sont en train de travailler enssemble. En assignant un bit static a un dossier, vous assurez que les fichiers importants ne seront pas accidentellement ou malicieusement alterner par quelqu'un qui ne devrait pas avoir l'autorisation de le faire, ajoutant un important mur de securiter a des espaces de collaboration.
+
+```bash
+drw-rw-r-t 3 cry0l1t3 cry0l1t3   4096 Jan 12 12:30 scripts
+drw-rw-r-T 3 cry0l1t3 cry0l1t3   4096 Jan 12 12:32 reports
+```
+
+Dans cette exemple, on voit que les deux dossiers ont un bit static. Seulement, le dossier ```reports``` a une ```T``` en majuscule, et le dossier scripts en a un en mminuscule ```t```.
+
+Si le bit static est en majuscule (```T```), cela veut dire que les autres utilisateurs n'ont pas la permissions d'execution, et donc n'ont pas la capaciter de voir le contenu du dossier ni meme de lancer quelqu'onque programeme depuis celui ci.
+Le bit static en minuscule (```t```) est un bit static sur la permission d'execution qui a ete donnee.
